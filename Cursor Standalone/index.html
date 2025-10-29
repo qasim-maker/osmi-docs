@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSMI | Documents</title>
+    <link rel="icon" type="image/x-icon" href="/favicon/favicon.ico">
+<link rel="shortcut icon" type="image/x-icon" href="/favicon/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <img src="assets/logo.png" alt="Company Logo" class="logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="logo-fallback" style="display: none;">
+                        <div class="logo-placeholder-text">LOGO</div>
+                    </div>
+                </div>
+                <h1 class="site-title">Documents</h1>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search..." autocomplete="off">
+                </div>
+                <div class="search-suggestions" id="search-suggestions">
+                    <!-- Suggestions will be populated dynamically -->
+                </div>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <!-- Navigation will be generated dynamically -->
+            </ul>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="banner-section">
+                <img src="assets/banner.jpg" alt="Documentation Banner" class="banner-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="banner-fallback" style="display: none;">
+                    <div class="banner-placeholder-content">
+                        <h2>Welcome to Our Documentation</h2>
+                        <p>Your comprehensive guide to getting started</p>
+                        <div class="banner-placeholder-note">Replace with your banner image (assets/banner.jpg)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-wrapper">
+                <div id="content" class="markdown-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="nav-buttons">
+                <button class="nav-btn nav-prev" id="nav-prev" disabled>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button class="nav-btn nav-next" id="nav-next">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Keyboard Navigation Hint -->
+    <div class="keyboard-hint" id="keyboard-hint">
+        <div>Navigation: <kbd>Alt</kbd> + <kbd>←</kbd> Back | <kbd>Alt</kbd> + <kbd>→</kbd> Forward</div>
+        <div>Menu: <kbd>Esc</kbd> Close</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
