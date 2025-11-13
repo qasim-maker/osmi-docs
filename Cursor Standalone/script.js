@@ -135,6 +135,8 @@ class DocumentationApp {
                 e.preventDefault();
                 const page = link.getAttribute('data-page');
                 if (page) {
+                    // Close mobile menu when clicking a nav link
+                    this.closeMobileMenu();
                     this.navigateToPage(page);
                 }
             });
@@ -149,6 +151,16 @@ class DocumentationApp {
                 this.toggleCollapsibleHeading(trigger);
             });
         });
+    }
+    
+    // Close mobile menu if on mobile view
+    closeMobileMenu() {
+        if (window.innerWidth <= 768) {
+            const sidebar = document.querySelector('.sidebar');
+            if (sidebar) {
+                sidebar.classList.remove('open');
+            }
+        }
     }
     
     toggleCollapsibleHeading(trigger) {
@@ -231,11 +243,11 @@ class DocumentationApp {
         // Add main navigation items
         Object.entries(NAVIGATION_CONFIG).forEach(([page, config]) => {
             if (typeof config === 'string') {
+                // Simple navigation item - add it as a page
                 pages.push(page);
             } else if (config.hasDropdown) {
-                // Add main page
-                pages.push(page);
-                // Add subpages
+                // For dropdown items, skip the main heading (it's not a real page)
+                // Only add the actual subpages
                 config.subitems.forEach(subitem => {
                     pages.push(subitem.page);
                 });
@@ -249,6 +261,15 @@ class DocumentationApp {
         const pages = this.getSequentialPageList();
         const currentIndex = pages.indexOf(this.currentPage);
         
+        // If current page not found, try to navigate to first page
+        if (currentIndex === -1) {
+            console.warn(`Current page "${this.currentPage}" not found in sequential list. Navigating to first page.`);
+            if (pages.length > 0) {
+                this.navigateToPage(pages[0]);
+            }
+            return;
+        }
+        
         if (currentIndex > 0) {
             const previousPage = pages[currentIndex - 1];
             this.navigateToPage(previousPage);
@@ -258,6 +279,15 @@ class DocumentationApp {
     goToNextPage() {
         const pages = this.getSequentialPageList();
         const currentIndex = pages.indexOf(this.currentPage);
+        
+        // If current page not found, try to navigate to first page
+        if (currentIndex === -1) {
+            console.warn(`Current page "${this.currentPage}" not found in sequential list. Navigating to first page.`);
+            if (pages.length > 0) {
+                this.navigateToPage(pages[0]);
+            }
+            return;
+        }
         
         if (currentIndex < pages.length - 1) {
             const nextPage = pages[currentIndex + 1];
@@ -271,14 +301,14 @@ class DocumentationApp {
         
         if (this.navPrevBtn && this.navNextBtn) {
             // Update previous button
-            if (currentIndex <= 0) {
+            if (currentIndex <= 0 || currentIndex === -1) {
                 this.navPrevBtn.disabled = true;
             } else {
                 this.navPrevBtn.disabled = false;
             }
             
             // Update next button
-            if (currentIndex >= pages.length - 1) {
+            if (currentIndex >= pages.length - 1 || currentIndex === -1) {
                 this.navNextBtn.disabled = true;
             } else {
                 this.navNextBtn.disabled = false;
@@ -1206,6 +1236,16 @@ Please check the URL or navigate using the sidebar menu.`;
         
         mobileToggle.addEventListener('click', () => {
             sidebar.classList.toggle('open');
+        });
+        
+        // Close mobile menu when clicking on nav links inside the sidebar
+        sidebar.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                const navLink = e.target.closest('.nav-link');
+                if (navLink && navLink.getAttribute('data-page')) {
+                    sidebar.classList.remove('open');
+                }
+            }
         });
         
         // Close mobile menu when clicking outside
